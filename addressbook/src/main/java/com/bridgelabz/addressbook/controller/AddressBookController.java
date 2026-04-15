@@ -1,44 +1,33 @@
 package com.bridgelabz.addressbook.controller;
 
+import com.bridgelabz.addressbook.model.AddressBookModel;
+import com.bridgelabz.addressbook.service.AddressBookService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/addressbook")
 public class AddressBookController {
 
+    @Autowired
+    AddressBookService service;
+
     @GetMapping
-    public ResponseEntity<String> getAllContacts() {
+    public ResponseEntity<List<AddressBookModel>> getContacts() {
 
-        return ResponseEntity.ok("Retrieved all contacts");
-
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<String> getContactById(@PathVariable int id) {
-
-        return ResponseEntity.ok("Retrieved contact with ID: " + id);
+        return ResponseEntity.ok(service.getContacts());
 
     }
 
     @PostMapping
-    public ResponseEntity<String> addContact() {
+    public ResponseEntity<String> addContact(@RequestBody AddressBookModel contact) {
+
+        service.addContact(contact);
 
         return ResponseEntity.ok("Contact added successfully");
-
-    }
-
-    @PutMapping("/{id}")
-    public ResponseEntity<String> updateContact(@PathVariable int id) {
-
-        return ResponseEntity.ok("Contact updated successfully");
-
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<String> deleteContact(@PathVariable int id) {
-
-        return ResponseEntity.ok("Contact deleted successfully");
 
     }
 }
